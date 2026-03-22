@@ -1,0 +1,1650 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ONVINUM Europa 2026 — Análisis Compradores | Pincerna</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,600;1,400&family=Outfit:wght@300;400;500;600&display=swap');
+
+  :root {
+    --ink: #1a1209;
+    --parchment: #f9f5ed;
+    --cream: #f2ead8;
+    --wine: #6b1a2a;
+    --wine-light: #9b3a4a;
+    --gold: #b8944a;
+    --gold-light: #d4b46a;
+    --sage: #5a7a5a;
+    --fog: #e8e0d0;
+    --muted: #7a6e60;
+    --border: #d5cbb8;
+    --shadow: rgba(26,18,9,0.08);
+    --star-on: #c8943a;
+    --star-off: #ddd3c0;
+
+    --s1: #e8d5c0;
+    --s2: #e0d0b0;
+    --s3: #f5f0e8;
+    --s4: #e8f2e8;
+    --s5: #d0ebd0;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    font-family: 'Outfit', sans-serif;
+    background: var(--parchment);
+    color: var(--ink);
+    min-height: 100vh;
+  }
+
+  /* ── HEADER ── */
+  header {
+    background: var(--wine);
+    padding: 28px 40px 24px;
+    display: flex;
+    align-items: flex-end;
+    justify-content: space-between;
+    gap: 24px;
+  }
+  .header-brand {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+  }
+  .header-brand h1 {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 32px;
+    font-weight: 600;
+    color: #fff;
+    letter-spacing: 0.04em;
+    line-height: 1;
+  }
+  .header-brand p {
+    font-size: 11px;
+    color: rgba(255,255,255,0.55);
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    font-weight: 300;
+  }
+  .header-meta {
+    text-align: right;
+  }
+  .header-meta .fair-name {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 20px;
+    font-style: italic;
+    color: var(--gold-light);
+  }
+  .header-meta .fair-date {
+    font-size: 11px;
+    color: rgba(255,255,255,0.5);
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+  }
+
+  /* ── CRITERIA BAR ── */
+  .criteria-bar {
+    background: var(--ink);
+    padding: 14px 40px;
+    display: flex;
+    gap: 32px;
+    align-items: center;
+    flex-wrap: wrap;
+  }
+  .crit-label {
+    font-size: 10px;
+    color: rgba(255,255,255,0.4);
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    white-space: nowrap;
+  }
+  .crit-items {
+    display: flex;
+    gap: 20px;
+    flex-wrap: wrap;
+  }
+  .crit-item {
+    display: flex;
+    align-items: center;
+    gap: 7px;
+    font-size: 12px;
+    color: rgba(255,255,255,0.7);
+    font-weight: 300;
+  }
+  .crit-dot {
+    width: 8px; height: 8px;
+    border-radius: 50%;
+    flex-shrink: 0;
+  }
+  .crit-dot.d1 { background: var(--gold); }
+  .crit-dot.d2 { background: #7ab87a; }
+  .crit-dot.d3 { background: #7aaad4; }
+
+  /* ── CONTROLS ── */
+  .controls {
+    background: var(--cream);
+    border-bottom: 1px solid var(--border);
+    padding: 16px 40px;
+    display: flex;
+    gap: 14px;
+    align-items: center;
+    flex-wrap: wrap;
+  }
+  .controls-label {
+    font-size: 11px;
+    color: var(--muted);
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    font-weight: 500;
+    white-space: nowrap;
+  }
+  .filter-group {
+    display: flex;
+    gap: 6px;
+    flex-wrap: wrap;
+  }
+  .filter-btn {
+    padding: 6px 14px;
+    border: 1.5px solid var(--border);
+    background: #fff;
+    border-radius: 20px;
+    font-size: 12px;
+    font-family: 'Outfit', sans-serif;
+    color: var(--muted);
+    cursor: pointer;
+    transition: all 0.2s;
+    font-weight: 400;
+  }
+  .filter-btn:hover { border-color: var(--wine); color: var(--wine); }
+  .filter-btn.active {
+    background: var(--wine);
+    border-color: var(--wine);
+    color: #fff;
+  }
+  .search-box {
+    margin-left: auto;
+    padding: 7px 14px;
+    border: 1.5px solid var(--border);
+    background: #fff;
+    border-radius: 6px;
+    font-size: 13px;
+    font-family: 'Outfit', sans-serif;
+    color: var(--ink);
+    width: 220px;
+    outline: none;
+    transition: border-color 0.2s;
+  }
+  .search-box:focus { border-color: var(--wine); }
+  .count-badge {
+    font-size: 11px;
+    color: var(--muted);
+    margin-left: 4px;
+  }
+
+  /* ── TABLE WRAPPER ── */
+  .table-wrap {
+    padding: 28px 40px 60px;
+    overflow-x: auto;
+  }
+
+  /* ── TABLE ── */
+  table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 12.5px;
+    min-width: 1200px;
+  }
+  thead th {
+    background: var(--ink);
+    color: rgba(255,255,255,0.65);
+    font-size: 10px;
+    font-weight: 500;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    padding: 12px 14px;
+    text-align: left;
+    position: sticky;
+    top: 0;
+    white-space: nowrap;
+  }
+  thead th:first-child { border-radius: 0; width: 36px; text-align: center; }
+  thead th:nth-child(8) { text-align: center; } /* HORECA */
+  thead th:nth-child(10) { text-align: center; } /* Score */
+  thead th:nth-child(10) { text-align: center; } /* Score */
+
+  tbody tr {
+    border-bottom: 1px solid var(--fog);
+    transition: background 0.15s;
+  }
+  tbody tr:hover { background: rgba(107,26,42,0.03); }
+  tbody tr.hidden { display: none; }
+
+  td {
+    padding: 11px 14px;
+    vertical-align: top;
+    line-height: 1.45;
+  }
+
+  /* score row bg */
+  tr[data-score="1"] { background: var(--s1); }
+  tr[data-score="2"] { background: var(--s2); }
+  tr[data-score="3"] { background: var(--s3); }
+  tr[data-score="4"] { background: var(--s4); }
+  tr[data-score="5"] { background: var(--s5); }
+
+  /* row hover overrides bg */
+  tr[data-score="5"]:hover { background: #c5e8c5; }
+  tr[data-score="4"]:hover { background: #daf0da; }
+
+  /* num col */
+  .num { font-size: 11px; color: var(--muted); text-align: center; }
+
+  /* company */
+  .company-name a {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 15px;
+    font-weight: 600;
+    color: var(--wine);
+    text-decoration: none;
+  }
+  .company-name a:hover { text-decoration: underline; }
+  .company-name .sub { font-size: 11px; color: var(--muted); margin-top: 1px; }
+
+  /* location */
+  .loc-country { font-weight: 500; font-size: 12px; }
+  .loc-city { font-size: 11px; color: var(--muted); margin-top: 1px; }
+  .states-tag {
+    font-size: 10px;
+    background: var(--fog);
+    color: var(--ink);
+    border-radius: 3px;
+    padding: 1px 6px;
+    display: inline-block;
+    margin-top: 3px;
+    border: 1px solid var(--border);
+  }
+
+  /* size */
+  .size-pill {
+    display: inline-block;
+    font-size: 10px;
+    padding: 2px 8px;
+    border-radius: 10px;
+    font-weight: 500;
+    letter-spacing: 0.03em;
+    white-space: nowrap;
+  }
+  .sz-grande { background: #e8d5f8; color: #5a2a7a; }
+  .sz-mediana { background: #d5e8f8; color: #1a4a7a; }
+  .sz-pequeña { background: #f8e8d5; color: #7a4a1a; }
+  .sz-broker { background: #f8f8d5; color: #6a6a1a; }
+  .sz-sd { background: var(--fog); color: var(--muted); }
+
+  /* spain column */
+  .spain-yes { }
+  .spain-yes .dos {
+    font-size: 11px;
+    color: #2a5a2a;
+    line-height: 1.5;
+  }
+  .spain-yes .bodegas {
+    font-size: 10.5px;
+    color: var(--muted);
+    margin-top: 3px;
+    font-style: italic;
+  }
+  .spain-no {
+    font-size: 11px;
+    color: #8a5a2a;
+    font-style: italic;
+  }
+  .spain-sd {
+    font-size: 11px;
+    color: var(--muted);
+    font-style: italic;
+  }
+  .badge-yes {
+    display: inline-block;
+    font-size: 10px;
+    background: #d0f0d0;
+    color: #2a6a2a;
+    border-radius: 3px;
+    padding: 1px 6px;
+    margin-bottom: 4px;
+    font-weight: 500;
+  }
+  .badge-no {
+    display: inline-block;
+    font-size: 10px;
+    background: #fde8c8;
+    color: #8a4a1a;
+    border-radius: 3px;
+    padding: 1px 6px;
+    margin-bottom: 4px;
+    font-weight: 500;
+  }
+  .badge-sd {
+    display: inline-block;
+    font-size: 10px;
+    background: var(--fog);
+    color: var(--muted);
+    border-radius: 3px;
+    padding: 1px 6px;
+    margin-bottom: 4px;
+  }
+
+  /* target */
+  .target-cell { font-size: 11.5px; color: var(--ink); }
+
+  /* horeca */
+  .horeca-cell { text-align: center; }
+  .horeca-badge {
+    display: inline-block;
+    font-size: 10px;
+    padding: 3px 8px;
+    border-radius: 10px;
+    font-weight: 600;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+    white-space: nowrap;
+  }
+  .hb-si { background: #1a4a2a; color: #fff; }
+  .hb-no { background: var(--fog); color: var(--muted); }
+  .hb-mix { background: #2a3a5a; color: #fff; }
+
+  /* stars */
+  .stars { text-align: center; white-space: nowrap; font-size: 14px; letter-spacing: 1px; }
+  .star-on { color: var(--star-on); }
+  .star-off { color: var(--star-off); }
+
+  /* comment */
+  .comment { font-size: 11.5px; color: var(--ink); max-width: 280px; line-height: 1.5; }
+  .warn-tag {
+    display: inline-block;
+    font-size: 10px;
+    background: #fde8c8;
+    color: #8a3a1a;
+    border-radius: 3px;
+    padding: 1px 6px;
+    margin-bottom: 4px;
+    font-weight: 500;
+  }
+  .tip-tag {
+    display: inline-block;
+    font-size: 10px;
+    background: #d0e8f8;
+    color: #1a3a6a;
+    border-radius: 3px;
+    padding: 1px 6px;
+    margin-bottom: 4px;
+    font-weight: 500;
+  }
+
+  /* region separator rows */
+  .region-header td {
+    background: var(--ink);
+    color: rgba(255,255,255,0.7);
+    font-size: 10px;
+    font-weight: 600;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    padding: 7px 14px;
+  }
+
+  /* ── LEGEND ── */
+  .legend {
+    padding: 0 40px 20px;
+    display: flex;
+    gap: 28px;
+    flex-wrap: wrap;
+    align-items: center;
+  }
+  .legend-title {
+    font-size: 10px;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    color: var(--muted);
+    font-weight: 500;
+  }
+  .legend-item {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 11px;
+    color: var(--muted);
+  }
+  .legend-swatch {
+    width: 16px; height: 16px;
+    border-radius: 3px;
+    border: 1px solid var(--border);
+    flex-shrink: 0;
+  }
+
+  /* ── WINE PILLS ── */
+  .wine-bar {
+    background: #fff;
+    border-bottom: 1px solid var(--border);
+    padding: 12px 40px;
+    display: flex;
+    gap: 10px;
+    align-items: center;
+    flex-wrap: wrap;
+  }
+  .wine-bar-label {
+    font-size: 10px;
+    color: var(--muted);
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    font-weight: 500;
+    white-space: nowrap;
+  }
+  .wpill {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    padding: 4px 10px;
+    border-radius: 12px;
+    font-size: 11px;
+    font-weight: 500;
+    border: 1.5px solid transparent;
+    white-space: nowrap;
+  }
+  .wp-ab  { background: #f0faf0; color: #2a5a2a; border-color: #b0d8b0; }
+  .wp-fp  { background: #fdf6e8; color: #7a4a00; border-color: #e8c878; }
+  .wp-ros { background: #fdf0f5; color: #7a1a4a; border-color: #e8b0c8; }
+  .wp-tin { background: #f5eef8; color: #4a1a6a; border-color: #c8a8e0; }
+  .wp-sum { background: #f0f0fa; color: #1a1a5a; border-color: #a8a8d8; }
+  .wp-ret { background: #faf0e8; color: #5a2a00; border-color: #d8a878; }
+
+  /* pitch cell */
+  .pitch-cell { min-width: 160px; }
+  .pitch-cell .wp-mini {
+    display: inline-block;
+    font-size: 9.5px;
+    font-weight: 600;
+    padding: 2px 7px;
+    border-radius: 8px;
+    margin: 1px 1px 1px 0;
+    line-height: 1.6;
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="header-brand">
+    <h1>Bodegas Pincerna</h1>
+    <p>DO León · Albarín Blanco &amp; Prieto Picudo · ONVINUM Europa 2026</p>
+  </div>
+  <div class="header-meta">
+    <div class="fair-name">ONVINUM Europa 2026</div>
+    <div class="fair-date">55 compradores · Investigación verificada en web</div>
+  </div>
+</header>
+
+<div class="criteria-bar">
+  <span class="crit-label">Criterios de puntuación:</span>
+  <div class="crit-items">
+    <span class="crit-item"><span class="crit-dot d1"></span>Aprecian variedades autóctonas (Albarín Blanco &amp;lt;100ha, Prieto Picudo)</span>
+    <span class="crit-item"><span class="crit-dot d2"></span>Abren a DO León — desconocida en sus mercados (ventaja diferencial)</span>
+    <span class="crit-item"><span class="crit-dot d3"></span>Canal HORECA — encaja con storytelling histórico de Pincerna</span>
+  </div>
+</div>
+
+
+<div class="wine-bar">
+  <span class="wine-bar-label">6 vinos:</span>
+  <span class="wpill wp-ab">🍋 Albarín Blanco 2025 — 100% Albarín · frutas tropicales · herbáceo · fresco</span>
+  <span class="wpill wp-fp">🥂 Fáfila Pétriz 2024 — 100% Albarín · barrica 9-10m · manzana/pera · untuoso</span>
+  <span class="wpill wp-ros">🌸 PP Rosado 2025 — 100% Prieto Picudo · fresa · frambuesa · pomelo · vivo</span>
+  <span class="wpill wp-tin">🍒 PP Tinto 2025 — 100% Prieto Picudo · moras · ciruela · joven · goloso</span>
+  <span class="wpill wp-sum">🫐 Sumiller 2024 — PP+Mencía · viñas ~100a · chocolate · café · especias</span>
+  <span class="wpill wp-ret">🌿 La Retorcida 2022 — PP+Mencía · viñas centenarias · 12m barrica · tomillo · complejo</span>
+</div>
+<div class="controls">
+  <span class="controls-label">Filtros</span>
+  <div class="filter-group">
+    <button class="filter-btn active" data-filter="all">Todos <span class="count-badge" id="cnt-all"></span></button>
+    <button class="filter-btn" data-filter="5">★★★★★ <span class="count-badge" id="cnt-5"></span></button>
+    <button class="filter-btn" data-filter="4">★★★★ <span class="count-badge" id="cnt-4"></span></button>
+    <button class="filter-btn" data-filter="3">★★★ <span class="count-badge" id="cnt-3"></span></button>
+    <button class="filter-btn" data-filter="2">★★ <span class="count-badge" id="cnt-2"></span></button>
+    <button class="filter-btn" data-filter="1">★ <span class="count-badge" id="cnt-1"></span></button>
+    <button class="filter-btn" data-filter="region-americas">Américas</button>
+    <button class="filter-btn" data-filter="region-europa">Europa</button>
+    <button class="filter-btn" data-filter="region-asia">Asia/Oceanía</button>
+    <button class="filter-btn" data-filter="horeca">Solo HORECA</button>
+  </div>
+  <input type="text" class="search-box" placeholder="🔍  Buscar empresa, país, DO…" id="searchBox">
+</div>
+
+<div class="table-wrap">
+  <table id="mainTable">
+    <thead>
+      <tr>
+        <th>#</th>
+        <th>Empresa</th>
+        <th>País / Ciudad</th>
+        <th>Tamaño</th>
+        <th>Ya importan de España</th>
+        <th>Buscan añadir (PDF)</th>
+        <th>Canal principal</th>
+        <th>HORECA</th>
+        <th>Pitch Pincerna</th>
+        <th>Puntuación</th>
+        <th>Comentario Pincerna</th>
+      </tr>
+    </thead>
+    <tbody>
+
+    <!-- ══ AMÉRICAS ══ -->
+    <tr class="region-header">
+      <td colspan="11">🌎  AMÉRICAS</td>
+    </tr>
+
+    <tr data-score="5" data-region="americas" data-horeca="0">
+      <td class="num">1</td>
+      <td class="company-name">
+        <a href="https://vinaioimports.com" target="_blank">Vinaio Imports</a>
+        <div class="sub">vinaioimports.com</div>
+      </td>
+      <td><div class="loc-country">🇺🇸 EE.UU.</div><div class="loc-city">Nueva York (NY)</div><div class="states-tag">NY · NJ · FL + 23 est. wholesale</div></td>
+      <td><span class="size-pill sz-grande">Grande</span></td>
+      <td class="spain-yes">
+        <span class="badge-yes">SÍ · 196 refs.</span>
+        <div class="dos">Rioja, Rioja Alavesa, Priorat, Sierras Málaga, Campo Borja, Cariñena, Navarra, Penedès, Txakolina (Getariako+Arabako), Rías Baixas, Ribera, Pago Los Cerrillos, Jumilla, Uclés, Toro, Méntrida, Ribeira Sacra, Terra Alta, Rueda, VdlT CyL</div>
+        <div class="bodegas">Pazo de la Cuesta (Brancellao, Mencía, Godello) · Clos Montblanc (Trepat) · Inurrieta (Navarra) · Perica (Rioja) · Finca La Estacada (Uclés) · Valduero (Ribera)</div>
+      </td>
+      <td class="target-cell">DOs singulares adicionales</td>
+      <td>Restaurantes, bares, retail</td>
+      <td class="horeca-cell"><span class="horeca-badge hb-mix">Mixto</span></td>
+      <td class="pitch-cell"><span class="wp-mini wp-ab">Albarín Blanco</span><span class="wp-mini wp-fp">Fáfila Pétriz</span><span class="wp-mini wp-tin">PP Tinto</span><span class="wp-mini wp-sum">Sumiller</span></td>
+      <td class="stars"><span class="star-on">★★★★★</span><span class="star-off"></span></td>
+      <td class="comment">DO León completamente ausente en sus 196 referencias. Con 22 DOs ya cubiertas, Albarín Blanco (&lt;100 ha mundiales) y Prieto Picudo serían una novedad absoluta. Difícil entrar pero el hueco es claro.</td>
+    </tr>
+
+    <tr data-score="1" data-region="americas" data-horeca="0">
+      <td class="num">2</td>
+      <td class="company-name">
+        <a href="https://www.soilairselection.com" target="_blank">SoilAir Selection</a>
+        <div class="sub">soilairselection.com</div>
+      </td>
+      <td><div class="loc-country">🇺🇸 EE.UU.</div><div class="loc-city">Nueva York (NY)</div><div class="states-tag">NY · NJ · PA</div></td>
+      <td><span class="size-pill sz-mediana">Mediana</span></td>
+      <td class="spain-yes">
+        <span class="badge-yes">SÍ</span>
+        <div class="dos">Getariako Txakolina, La Mancha (orgánico), Rioja Alavesa, Rioja, Conca de Barberà, Rueda</div>
+        <div class="bodegas">Basa Lore (Txakolina) · Bodegas Verum/La Posada (La Mancha) · Loli Casado (Rioja Alavesa) · Miguel Merino (Rioja) · Carlania Celler (Conca de Barberà) · Barco del Corneta (Rueda)</div>
+      </td>
+      <td class="target-cell">Productores artesanales, DOs singulares</td>
+      <td>Restaurantes, retail especializado</td>
+      <td class="horeca-cell"><span class="horeca-badge hb-mix">Mixto</span></td>
+      <td class="pitch-cell"><span class="wp-mini wp-ab">Albarín Blanco</span><span class="wp-mini wp-fp">Fáfila Pétriz</span><span class="wp-mini wp-ros">PP Rosado</span></td>
+      <td class="stars"><span class="star-on">★</span><span class="star-off">★★★★</span></td>
+      <td class="comment">Perfil artesanal y DOs singulares — exactamente lo que es Pincerna. DO León ausente en su cartera. Albarín complementa su gama de blancos singulares. Mercado NY/NJ/PA ya cubierto por otros canales.</td>
+    </tr>
+
+    <tr data-score="1" data-region="americas" data-horeca="0">
+      <td class="num">3</td>
+      <td class="company-name">
+        <a href="#" target="_blank">Best Value Wine Group</a>
+        <div class="sub">sin web pública</div>
+      </td>
+      <td><div class="loc-country">🇺🇸 EE.UU.</div><div class="loc-city">New Jersey (NJ)</div><div class="states-tag">NJ</div></td>
+      <td><span class="size-pill sz-sd">S/D</span></td>
+      <td><span class="badge-sd">No verificable</span><div class="spain-sd">Sin web pública verificada</div></td>
+      <td class="target-cell">DOs singulares (PDF)</td>
+      <td>Wholesale</td>
+      <td class="horeca-cell"><span class="horeca-badge hb-no">Retail/WS</span></td>
+      <td class="pitch-cell"><span class="wp-mini wp-ab">Albarín Blanco</span><span class="wp-mini wp-tin">PP Tinto</span><span class="wp-mini wp-ros">PP Rosado</span></td>
+      <td class="stars"><span class="star-on">★</span><span class="star-off">★★★★</span></td>
+      <td class="comment">Wholesaler NJ sin presencia web verificable. Portfolio desconocido. Si trabajan DOs singulares, DO León + Albarín serían novedad absoluta en NJ.</td>
+    </tr>
+
+    <tr data-score="5" data-region="americas" data-horeca="0">
+      <td class="num">4</td>
+      <td class="company-name">
+        <a href="https://delicatessenespanolas.com" target="_blank">Toros y Vinos / Delicatessen Españolas</a>
+        <div class="sub">delicatessenespanolas.com</div>
+      </td>
+      <td><div class="loc-country">🇺🇸 EE.UU.</div><div class="loc-city">Florida (FL)</div><div class="states-tag">FL</div></td>
+      <td><span class="size-pill sz-pequeña">Pequeña</span></td>
+      <td class="spain-yes">
+        <span class="badge-yes">SÍ · 100% España</span>
+        <div class="dos">Rías Baixas, Ribera del Duero (×3), Bierzo, Cava/Penedès, Toro, Jumilla, Rueda, Rioja, + Finca Rodma</div>
+        <div class="bodegas">Carballal · Cuevas Jiménez · Dominio de Tares (Bierzo) · Emendis · Fariña (Toro) · Figuero · Licinia · Valdecuevas · Valdelana · Viña Elena (Jumilla)</div>
+      </td>
+      <td class="target-cell">DOs singulares, Sierras Málaga</td>
+      <td>Importador/distribuidor español</td>
+      <td class="horeca-cell"><span class="horeca-badge hb-mix">Mixto</span></td>
+      <td class="pitch-cell"><span class="wp-mini wp-ab">Albarín Blanco</span><span class="wp-mini wp-tin">PP Tinto</span><span class="wp-mini wp-ros">PP Rosado</span><span class="wp-mini wp-sum">Sumiller</span></td>
+      <td class="stars"><span class="star-on">★★★★★</span><span class="star-off"></span></td>
+      <td class="comment">100% España, portfolio verificado. DO León completamente ausente. Ya tienen Bierzo (vecina natural de León) y Toro — Albarín y Prieto Picudo serían la extensión lógica hacia el noroeste. FL: gran comunidad hispana.</td>
+    </tr>
+
+    <tr data-score="1" data-region="americas" data-horeca="1">
+      <td class="num">5</td>
+      <td class="company-name">
+        <a href="https://atlantikimports.com" target="_blank">Atlantik Imports</a>
+        <div class="sub">atlantikimports.com</div>
+      </td>
+      <td><div class="loc-country">🇺🇸 EE.UU.</div><div class="loc-city">Atlanta (GA)</div><div class="states-tag">GA + Sureste USA</div></td>
+      <td><span class="size-pill sz-pequeña">Pequeña</span></td>
+      <td>
+        <span class="badge-no">NO · Solo Austria</span>
+        <div class="spain-no">Solo Austria: Element No.7, Leo &amp; Poldi, Baron.ess (todos bio/orgánico). Quieren ampliar a España.</div>
+      </td>
+      <td class="target-cell">España singular, orgánico, biodinámica</td>
+      <td>HORECA + tiendas especializadas</td>
+      <td class="horeca-cell"><span class="horeca-badge hb-si">HORECA</span></td>
+      <td class="pitch-cell"><span class="wp-mini wp-ab">Albarín Blanco</span><span class="wp-mini wp-ros">PP Rosado</span><span class="wp-mini wp-tin">PP Tinto</span></td>
+      <td class="stars"><span class="star-on">★</span><span class="star-off">★★★★</span></td>
+      <td class="comment">Sería la <em>primera</em> española en su cartera. El Albarín tiene perfil aromático muy apreciado en mercados que conocen Grüner Veltliner o Riesling. GA = mercado sin saturar. Condición: vinos ecológicos — confirmar certificación Pincerna.</td>
+    </tr>
+
+    <tr data-score="1" data-region="americas" data-horeca="0">
+      <td class="num">6</td>
+      <td class="company-name">
+        <a href="http://www.primecr.net" target="_blank">Prime Imports</a>
+        <div class="sub">primecr.net</div>
+      </td>
+      <td><div class="loc-country">🇨🇷 Costa Rica</div><div class="loc-city">Belén, Heredia</div></td>
+      <td><span class="size-pill sz-mediana">Mediana</span></td>
+      <td><span class="badge-sd">No verificado</span><div class="spain-sd">Sin catálogo público. Distribuidor premium.</div></td>
+      <td class="target-cell">Vinos premium / competitivos</td>
+      <td>Supermercados premium</td>
+      <td class="horeca-cell"><span class="horeca-badge hb-no">Retail</span></td>
+      <td class="pitch-cell"><span class="wp-mini wp-ab">Albarín Blanco</span><span class="wp-mini wp-tin">PP Tinto</span><span class="wp-mini wp-ros">PP Rosado</span></td>
+      <td class="stars"><span class="star-on">★</span><span class="star-off">★★★★</span></td>
+      <td class="comment">Canal exclusivo supermercados premium Costa Rica. Sin HORECA. DO León y Albarín Blanco serían novedad absoluta en CR, pero el canal retail de supermercados no es ideal para el posicionamiento artesanal de Pincerna.</td>
+    </tr>
+
+    <tr data-score="5" data-region="americas" data-horeca="1">
+      <td class="num">7</td>
+      <td class="company-name">
+        <a href="https://www.dvino.com" target="_blank">DC Importadora / Dominio Cassis</a>
+        <div class="sub">dvino.com</div>
+      </td>
+      <td><div class="loc-country">🇧🇷 Brasil</div><div class="loc-city">São Paulo</div><div class="states-tag">SP · RJ · MG · PR</div></td>
+      <td><span class="size-pill sz-pequeña">Pequeña</span></td>
+      <td class="spain-yes">
+        <span class="badge-yes">SÍ · DOs singulares</span>
+        <div class="dos">Bierzo · Navarra · Galicia (orgánica)</div>
+        <div class="bodegas">La Senda (Bierzo – Mencía natural/biodinámico) · Campos de Enanzo (Navarra) · Iria Otero (Galicia – orgánico)</div>
+      </td>
+      <td class="target-cell">Natural, biodinámica, variedades autóctonas</td>
+      <td>HORECA + tiendas especializadas</td>
+      <td class="horeca-cell"><span class="horeca-badge hb-si">HORECA</span></td>
+      <td class="pitch-cell"><span class="wp-mini wp-ab">Albarín Blanco</span><span class="wp-mini wp-tin">PP Tinto</span><span class="wp-mini wp-sum">Sumiller</span><span class="wp-mini wp-fp">Fáfila Pétriz</span></td>
+      <td class="stars"><span class="star-on">★★★★★</span></td>
+      <td class="comment">Match perfecto. Ya tienen Mencía del Bierzo (variedad vecina de León). DO León + Albarín Blanco + Prieto Picudo = evolución natural de su portfolio. Albarín: &lt;100 ha mundiales, completamente desconocido en Brasil = argumento de venta único.</td>
+    </tr>
+
+    <tr data-score="5" data-region="americas" data-horeca="0">
+      <td class="num">8</td>
+      <td class="company-name">
+        <a href="https://vinzeta.com.co" target="_blank">Vinzeta</a>
+        <div class="sub">vinzeta.com.co</div>
+      </td>
+      <td><div class="loc-country">🇨🇴 Colombia</div><div class="loc-city">Bogotá</div></td>
+      <td><span class="size-pill sz-mediana">Mediana</span></td>
+      <td><span class="badge-sd">No verificado</span><div class="spain-sd">Empresa productora colombiana + importadora. Catálogo importado España no verificado en web.</div></td>
+      <td class="target-cell">S/D</td>
+      <td>Mixto</td>
+      <td class="horeca-cell"><span class="horeca-badge hb-mix">Mixto</span></td>
+      <td class="pitch-cell"><span class="wp-mini wp-ab">Albarín Blanco</span><span class="wp-mini wp-tin">PP Tinto</span></td>
+      <td class="stars"><span class="star-on">★★★★★</span><span class="star-off"></span></td>
+      <td class="comment">Empresa colombiana principalmente productora. Portfolio de importación español no verificado. DO León sería novedad absoluta en Colombia pero sin datos para evaluar el encaje.</td>
+    </tr>
+
+    <tr data-score="5" data-region="americas" data-horeca="1">
+      <td class="num">9</td>
+      <td class="company-name">
+        <a href="https://lifeisgrape.mx" target="_blank">Life is Grape / Secretos del Vino</a>
+        <div class="sub">lifeisgrape.mx</div>
+      </td>
+      <td><div class="loc-country">🇲🇽 México</div><div class="loc-city">CDMX, Monterrey, Puebla, Playa del Carmen</div></td>
+      <td><span class="size-pill sz-mediana">Mediana</span></td>
+      <td class="spain-yes">
+        <span class="badge-yes">SÍ</span>
+        <div class="dos">Rioja (incluyendo Graciano), La Mancha</div>
+        <div class="bodegas">1890 Manzanos (Rioja – Graciano monovarietal) · 200 Monges (Rioja) · Alcardet (La Mancha espumoso) · Ribera del Duero (clásico)</div>
+      </td>
+      <td class="target-cell">Manchuela, Utiel-Requena, Sierras Málaga</td>
+      <td>HORECA + tienda online</td>
+      <td class="horeca-cell"><span class="horeca-badge hb-si">HORECA</span></td>
+      <td class="pitch-cell"><span class="wp-mini wp-fp">Fáfila Pétriz</span><span class="wp-mini wp-ab">Albarín Blanco</span><span class="wp-mini wp-sum">Sumiller</span></td>
+      <td class="stars"><span class="star-on">★★★★★</span><span class="star-off"></span></td>
+      <td class="comment">Ya importan Graciano monovarietal (Rioja) — prueba de apertura a variedades singulares. DO León + Albarín Blanco serían novedad absoluta en México. La historia medieval de 1.000 años (Fáfila Pétriz, 1032) es potente storytelling para HORECA mexicano.</td>
+    </tr>
+
+    <tr data-score="1" data-region="americas" data-horeca="0">
+      <td class="num">10</td>
+      <td class="company-name">
+        <a href="#" target="_blank">Almacenes Hatuey</a>
+        <div class="sub">sin web verificada</div>
+      </td>
+      <td><div class="loc-country">🇩🇴 Rep. Dominicana</div><div class="loc-city">Santo Domingo</div></td>
+      <td><span class="size-pill sz-mediana">Mediana</span></td>
+      <td><span class="badge-sd">No verificado</span><div class="spain-sd">Sin catálogo web verificable.</div></td>
+      <td class="target-cell">Rioja, Ribera del Duero (clásico)</td>
+      <td>Retail + HORECA</td>
+      <td class="horeca-cell"><span class="horeca-badge hb-mix">Mixto</span></td>
+      <td class="pitch-cell"><span class="wp-mini wp-tin">PP Tinto</span><span class="wp-mini wp-ros">PP Rosado</span></td>
+      <td class="stars"><span class="star-on">★</span><span class="star-off">★★★★</span></td>
+      <td class="comment">Target Rioja/Ribera = perfil clásico. DO León prácticamente desconocida en Rep. Dominicana. Mercado pequeño con baja receptividad a DOs fuera del circuito habitual.</td>
+    </tr>
+
+    <tr data-score="1" data-region="americas" data-horeca="0">
+      <td class="num">11</td>
+      <td class="company-name">
+        <a href="#" target="_blank">The Global Group Perú</a>
+        <div class="sub">sin web verificada</div>
+      </td>
+      <td><div class="loc-country">🇵🇪 Perú</div><div class="loc-city">Lima</div></td>
+      <td><span class="size-pill sz-sd">S/D</span></td>
+      <td><span class="badge-sd">No verificado</span><div class="spain-sd">Sin presencia digital verificada.</div></td>
+      <td class="target-cell">Clásico España</td>
+      <td>S/D</td>
+      <td class="horeca-cell"><span class="horeca-badge hb-no">S/D</span></td>
+      <td class="pitch-cell"><span class="wp-mini wp-ab">Albarín Blanco</span><span class="wp-mini wp-tin">PP Tinto</span></td>
+      <td class="stars"><span class="star-on">★</span><span class="star-off">★★★★</span></td>
+      <td class="comment">Sin información verificable online. Lima: mercado en crecimiento interesante a medio plazo. DO León completamente desconocida en Perú = oportunidad pero también riesgo de educación de mercado desde cero.</td>
+    </tr>
+
+    <tr data-score="4" data-region="americas" data-horeca="0">
+      <td class="num">12</td>
+      <td class="company-name">
+        <a href="https://masvino.ca" target="_blank">Mas Vino Imports</a>
+        <div class="sub">masvino.ca</div>
+      </td>
+      <td><div class="loc-country">🇨🇦 Canadá</div><div class="loc-city">British Columbia / Ontario</div></td>
+      <td><span class="size-pill sz-broker">Broker</span></td>
+      <td><span class="badge-yes">SÍ (bulk)</span><div class="spain-no">España: bulk + embotellado. Sin bodegas específicas listadas.</div></td>
+      <td class="target-cell">Bulk wine, private label</td>
+      <td>Wholesale / broker</td>
+      <td class="horeca-cell"><span class="horeca-badge hb-no">Wholesale</span></td>
+      <td class="pitch-cell"><span class="wp-mini wp-ab">Albarín Blanco</span><span class="wp-mini wp-tin">PP Tinto</span></td>
+      <td class="stars"><span class="star-on">★★★★</span><span class="star-off">★</span></td>
+      <td class="comment">Broker de vino a granel y embotellado. No compatible con el posicionamiento artesanal y terroir-driven de Pincerna. Viñas centenarias y Albarín escaso no encajan en modelo de volumen.</td>
+    </tr>
+
+    <!-- ══ EUROPA ══ -->
+    <tr class="region-header">
+      <td colspan="11">🇪🇺  EUROPA</td>
+    </tr>
+
+    <tr data-score="5" data-region="europa" data-horeca="0">
+      <td class="num">13</td>
+      <td class="company-name">
+        <a href="https://www.vinos.de" target="_blank">Wein und Vinos GmbH / vinos.de</a>
+        <div class="sub">vinos.de</div>
+      </td>
+      <td><div class="loc-country">🇩🇪 Alemania</div><div class="loc-city">Munich (nacional)</div></td>
+      <td><span class="size-pill sz-grande">Grande</span></td>
+      <td class="spain-yes">
+        <span class="badge-yes">SÍ · +1.800 refs.</span>
+        <div class="dos">Rioja(329), Ribera(126), Priorat(115), Montsant(51), Toro(55), Bierzo(39), Navarra(48), Jumilla(46), Rueda(44), Sierras Málaga(22), Txakolina(13), Campo Borja(20), Cariñena(18), Manchuela(7), Castilla IGP(74)…</div>
+        <div class="bodegas">Portfolio completo de todas las DOs relevantes</div>
+      </td>
+      <td class="target-cell">Variedades autóctonas explícito</td>
+      <td>Online + HORECA B2B</td>
+      <td class="horeca-cell"><span class="horeca-badge hb-mix">Mixto</span></td>
+      <td class="pitch-cell"><span class="wp-mini wp-ab">Albarín Blanco</span><span class="wp-mini wp-fp">Fáfila Pétriz</span><span class="wp-mini wp-ros">PP Rosado</span><span class="wp-mini wp-tin">PP Tinto</span><span class="wp-mini wp-sum">Sumiller</span><span class="wp-mini wp-ret">La Retorcida</span></td>
+      <td class="stars"><span class="star-on">★★★★★</span></td>
+      <td class="comment">Mayor especialista español en Alemania. Criterio explícito: variedades autóctonas. Con +1800 refs y 22 DOs, DO León está probablemente ausente — Albarín Blanco (&lt;100 ha) y Prieto Picudo centenario serían exclusividad real. Historia del Reino de León encaja con storytelling premium alemán.</td>
+    </tr>
+
+    <tr data-score="5" data-region="europa" data-horeca="0">
+      <td class="num">14</td>
+      <td class="company-name">
+        <a href="#" target="_blank">Javier Sanz Import</a>
+        <div class="sub">sin web verificada</div>
+      </td>
+      <td><div class="loc-country">🇩🇪 Alemania</div><div class="loc-city">S/D</div></td>
+      <td><span class="size-pill sz-sd">S/D</span></td>
+      <td><span class="badge-sd">No verificado</span><div class="spain-sd">Sin web pública verificada.</div></td>
+      <td class="target-cell">Bierzo, DOs singulares</td>
+      <td>S/D</td>
+      <td class="horeca-cell"><span class="horeca-badge hb-no">S/D</span></td>
+      <td class="pitch-cell"><span class="wp-mini wp-ab">Albarín Blanco</span><span class="wp-mini wp-tin">PP Tinto</span><span class="wp-mini wp-sum">Sumiller</span></td>
+      <td class="stars"><span class="star-on">★★★★★</span><span class="star-off"></span></td>
+      <td class="comment">Target incluye Bierzo = interés por DOs del noroeste español. DO León es la vecina natural del Bierzo. Albarín y Prieto Picudo complementan perfectamente un portfolio que ya tiene Mencía de Bierzo. Preguntar portfolio actual.</td>
+    </tr>
+
+    <tr data-score="3" data-region="europa" data-horeca="0">
+      <td class="num">15</td>
+      <td class="company-name">
+        <a href="#" target="_blank">EL VINO Weinshop</a>
+        <div class="sub">tienda esp. Alemania</div>
+      </td>
+      <td><div class="loc-country">🇩🇪 Alemania</div><div class="loc-city">S/D</div></td>
+      <td><span class="size-pill sz-pequeña">Pequeña</span></td>
+      <td class="spain-yes">
+        <span class="badge-yes">SÍ · Especialista España</span>
+        <div class="dos">España completa (tienda especializada)</div>
+      </td>
+      <td class="target-cell">Costers del Segre, DOs singulares</td>
+      <td>Retail + online</td>
+      <td class="horeca-cell"><span class="horeca-badge hb-no">Retail</span></td>
+      <td class="pitch-cell"><span class="wp-mini wp-fp">Fáfila Pétriz</span><span class="wp-mini wp-ab">Albarín Blanco</span><span class="wp-mini wp-sum">Sumiller</span><span class="wp-mini wp-ret">La Retorcida</span></td>
+      <td class="stars"><span class="star-on">★★★</span><span class="star-off">★★</span></td>
+      <td class="comment">Tienda especialista España en Alemania. Costers del Segre en target = gusto por DOs fuera del circuito. DO León + Albarín Blanco serían joya exclusiva para su clientela. Retailer puro — no HORECA, pero buen canal para introducir la DO en Alemania.</td>
+    </tr>
+
+    <tr data-score="2" data-region="europa" data-horeca="0">
+      <td class="num">16</td>
+      <td class="company-name">
+        <a href="https://www.schulz-partner.at" target="_blank">Schulz &amp; Partner</a>
+        <div class="sub">schulz-partner.at</div>
+      </td>
+      <td><div class="loc-country">🇦🇹 Austria</div><div class="loc-city">Viena</div></td>
+      <td><span class="size-pill sz-pequeña">Pequeña</span></td>
+      <td><span class="badge-sd">No verificado</span><div class="spain-sd">Web en construcción. "Die Homepage ist noch im Aufbau!"</div></td>
+      <td class="target-cell">S/D</td>
+      <td>S/D</td>
+      <td class="horeca-cell"><span class="horeca-badge hb-no">S/D</span></td>
+      <td class="pitch-cell"><span class="wp-mini wp-ab">Albarín Blanco</span><span class="wp-mini wp-tin">PP Tinto</span></td>
+      <td class="stars"><span class="star-on">★★</span><span class="star-off">★★★</span></td>
+      <td class="comment">Web literalmente "en construcción". Sin datos verificables. Podría ser empresa nueva con cartera aún por definir — oportunidad de entrar desde el principio con DO León + Albarín como pieza diferencial en Austria.</td>
+    </tr>
+
+    <tr data-score="2" data-region="europa" data-horeca="0">
+      <td class="num">17</td>
+      <td class="company-name">
+        <a href="#" target="_blank">DERweinladen</a>
+        <div class="sub">Austria</div>
+      </td>
+      <td><div class="loc-country">🇦🇹 Austria</div><div class="loc-city">S/D</div></td>
+      <td><span class="size-pill sz-pequeña">Pequeña</span></td>
+      <td><span class="badge-sd">No verificado</span><div class="spain-sd">Sin portfolio español verificado.</div></td>
+      <td class="target-cell">S/D</td>
+      <td>Retail</td>
+      <td class="horeca-cell"><span class="horeca-badge hb-no">Retail</span></td>
+      <td class="pitch-cell"><span class="wp-mini wp-ab">Albarín Blanco</span><span class="wp-mini wp-fp">Fáfila Pétriz</span></td>
+      <td class="stars"><span class="star-on">★★</span><span class="star-off">★★★</span></td>
+      <td class="comment">Sin portfolio español verificado. Austria: España es 3ª fuente de importación, pero DO León será completamente desconocida. Albarín Blanco con perfil aromático similar a Traminer/Savagnin podría resonar con el paladar austriaco.</td>
+    </tr>
+
+    <tr data-score="5" data-region="europa" data-horeca="1">
+      <td class="num">18</td>
+      <td class="company-name">
+        <a href="#" target="_blank">Roels Wijnimport</a>
+        <div class="sub">Bélgica</div>
+      </td>
+      <td><div class="loc-country">🇧🇪 Bélgica</div><div class="loc-city">S/D</div></td>
+      <td><span class="size-pill sz-mediana">Mediana</span></td>
+      <td class="spain-yes">
+        <span class="badge-yes">SÍ · ~480 refs.</span>
+        <div class="dos">Penedès, Priorat, Rioja, Rueda, Toro, Castilla VT, Andalucía + más</div>
+        <div class="bodegas">Portfolio amplio verificado web</div>
+      </td>
+      <td class="target-cell">Calidad, originalidad, variedades autóctonas</td>
+      <td>HORECA + retail</td>
+      <td class="horeca-cell"><span class="horeca-badge hb-si">HORECA</span></td>
+      <td class="pitch-cell"><span class="wp-mini wp-ab">Albarín Blanco</span><span class="wp-mini wp-fp">Fáfila Pétriz</span><span class="wp-mini wp-ros">PP Rosado</span><span class="wp-mini wp-sum">Sumiller</span><span class="wp-mini wp-ret">La Retorcida</span></td>
+      <td class="stars"><span class="star-on">★★★★★</span><span class="star-off"></span></td>
+      <td class="comment">Criterio explícito web: "calidad, originalidad y variedades autóctonas". DO León + Albarín Blanco (&lt;100 ha mundiales) + Prieto Picudo centenario = definición exacta de lo que buscan. Bélgica: HORECA excelente. Match muy fuerte.</td>
+    </tr>
+
+    <tr data-score="5" data-region="europa" data-horeca="1">
+      <td class="num">19</td>
+      <td class="company-name">
+        <a href="#" target="_blank">Delphico BV</a>
+        <div class="sub">Bélgica</div>
+      </td>
+      <td><div class="loc-country">🇧🇪 Bélgica</div><div class="loc-city">S/D</div></td>
+      <td><span class="size-pill sz-pequeña">Pequeña</span></td>
+      <td class="spain-yes">
+        <span class="badge-yes">SÍ</span>
+        <div class="dos">Rioja, Ribera del Duero, Corpinnat/Penedès, Navarra</div>
+        <div class="bodegas">Santalba (Rioja) · Dominio de Atauta (Ribera) · Finca Nadal de la Boadella (Corpinnat) · Bodega Delampa (Navarra)</div>
+      </td>
+      <td class="target-cell">DOs singulares, artesanales</td>
+      <td>HORECA boutique</td>
+      <td class="horeca-cell"><span class="horeca-badge hb-si">HORECA</span></td>
+      <td class="pitch-cell"><span class="wp-mini wp-fp">Fáfila Pétriz</span><span class="wp-mini wp-sum">Sumiller</span><span class="wp-mini wp-ret">La Retorcida</span></td>
+      <td class="stars"><span class="star-on">★★★★★</span><span class="star-off"></span></td>
+      <td class="comment">Boutique HORECA artesanal. Navarra ya tienen = apertura al noroeste español. DO León es el paso natural siguiente. Albarín Blanco completamente ausente en su cartera — rareza absoluta para sumilleres belgas.</td>
+    </tr>
+
+    <tr data-score="3" data-region="europa" data-horeca="1">
+      <td class="num">20</td>
+      <td class="company-name">
+        <a href="#" target="_blank">Gastro Brands</a>
+        <div class="sub">Dinamarca</div>
+      </td>
+      <td><div class="loc-country">🇩🇰 Dinamarca</div><div class="loc-city">Skanderborg</div></td>
+      <td><span class="size-pill sz-pequeña">Pequeña (nueva)</span></td>
+      <td>
+        <span class="badge-no">NO · Empresa nueva</span>
+        <div class="spain-no">Formando portfolio. Web con escaparate pero sin catálogo detallado publicado.</div>
+      </td>
+      <td class="target-cell">Manchuela, Utiel-Requena, Sierras Málaga</td>
+      <td>HORECA</td>
+      <td class="horeca-cell"><span class="horeca-badge hb-si">HORECA</span></td>
+      <td class="pitch-cell"><span class="wp-mini wp-ab">Albarín Blanco</span><span class="wp-mini wp-ros">PP Rosado</span><span class="wp-mini wp-tin">PP Tinto</span></td>
+      <td class="stars"><span class="star-on">★★★</span><span class="star-off">★★</span></td>
+      <td class="comment">Empresa nueva formando cartera = oportunidad de ser pioneros con DO León en Dinamarca. DO León completamente desconocida en el mercado danés = ventaja diferencial enorme. Dinamarca: mercado nórdico sofisticado con alta receptividad a raridades.</td>
+    </tr>
+
+    <tr data-score="2" data-region="europa" data-horeca="1">
+      <td class="num">21</td>
+      <td class="company-name">
+        <a href="#" target="_blank">Nordic Wine Experience Oy</a>
+        <div class="sub">Finlandia</div>
+      </td>
+      <td><div class="loc-country">🇫🇮 Finlandia</div><div class="loc-city">Helsinki</div></td>
+      <td><span class="size-pill sz-pequeña">Pequeña</span></td>
+      <td><span class="badge-sd">No verificado</span><div class="spain-sd">Sin portfolio online detallado.</div></td>
+      <td class="target-cell">DOs singulares</td>
+      <td>HORECA + Alko</td>
+      <td class="horeca-cell"><span class="horeca-badge hb-si">HORECA</span></td>
+      <td class="pitch-cell"><span class="wp-mini wp-ab">Albarín Blanco</span><span class="wp-mini wp-tin">PP Tinto</span></td>
+      <td class="stars"><span class="star-on">★★</span><span class="star-off">★★★</span></td>
+      <td class="comment">Finlandia: España es el vino más importado. Sin embargo DO León probablemente desconocida — Albarín sería novedad absoluta. Sistema Alko requiere proceso específico de listado. Preguntar cómo trabajan con monopolio estatal.</td>
+    </tr>
+
+    <tr data-score="2" data-region="europa" data-horeca="1">
+      <td class="num">22</td>
+      <td class="company-name">
+        <a href="#" target="_blank">Vabrik Vinoteek</a>
+        <div class="sub">Estonia</div>
+      </td>
+      <td><div class="loc-country">🇪🇪 Estonia</div><div class="loc-city">Tallinn</div></td>
+      <td><span class="size-pill sz-pequeña">Pequeña</span></td>
+      <td><span class="badge-sd">No verificado</span><div class="spain-sd">Sin portfolio verificado online.</div></td>
+      <td class="target-cell">S/D</td>
+      <td>Retail + HORECA</td>
+      <td class="horeca-cell"><span class="horeca-badge hb-mix">Mixto</span></td>
+      <td class="pitch-cell"><span class="wp-mini wp-fp">Fáfila Pétriz</span><span class="wp-mini wp-sum">Sumiller</span></td>
+      <td class="stars"><span class="star-on">★★</span><span class="star-off">★★★</span></td>
+      <td class="comment">Sin portfolio verificado. Tallinn: muy turístico, HORECA con viajeros europeos. DO León + historia medieval 1.000 años = storytelling ideal para carta de restaurante. Explorar en feria perfil y canales.</td>
+    </tr>
+
+    <tr data-score="4" data-region="europa" data-horeca="1">
+      <td class="num">23</td>
+      <td class="company-name">
+        <a href="#" target="_blank">Carpe Vinum</a>
+        <div class="sub">Estonia</div>
+      </td>
+      <td><div class="loc-country">🇪🇪 Estonia</div><div class="loc-city">S/D</div></td>
+      <td><span class="size-pill sz-pequeña">Pequeña</span></td>
+      <td><span class="badge-sd">No verificado</span><div class="spain-sd">Sin portfolio público. Target incluye Txakolina y Ribeiro.</div></td>
+      <td class="target-cell">Txakolina, Ribeiro</td>
+      <td>HORECA</td>
+      <td class="horeca-cell"><span class="horeca-badge hb-si">HORECA</span></td>
+      <td class="pitch-cell"><span class="wp-mini wp-ab">Albarín Blanco</span><span class="wp-mini wp-fp">Fáfila Pétriz</span><span class="wp-mini wp-tin">PP Tinto</span></td>
+      <td class="stars"><span class="star-on">★★★★</span><span class="star-off">★</span></td>
+      <td class="comment">Txakolina + Ribeiro en target = interés explícito en variedades autóctonas del noroeste español. DO León + Albarín + Prieto Picudo = complemento natural y geográfico perfecto. Perfil muy alineado.</td>
+    </tr>
+
+    <tr data-score="2" data-region="europa" data-horeca="1">
+      <td class="num">24</td>
+      <td class="company-name">
+        <a href="#" target="_blank">Spyrou Wines</a>
+        <div class="sub">Grecia</div>
+      </td>
+      <td><div class="loc-country">🇬🇷 Grecia</div><div class="loc-city">S/D</div></td>
+      <td><span class="size-pill sz-mediana">Mediana</span></td>
+      <td><span class="badge-sd">No verificado</span><div class="spain-sd">Sin portfolio verificado.</div></td>
+      <td class="target-cell">Rioja, Ribera (clásico)</td>
+      <td>HORECA + retail</td>
+      <td class="horeca-cell"><span class="horeca-badge hb-si">HORECA</span></td>
+      <td class="pitch-cell"><span class="wp-mini wp-fp">Fáfila Pétriz</span><span class="wp-mini wp-ab">Albarín Blanco</span></td>
+      <td class="stars"><span class="star-on">★★</span><span class="star-off">★★★</span></td>
+      <td class="comment">Target clásico Rioja/Ribera. Grecia tiene tradición propia de variedades autóctonas — puede ser más difícil posicionar DO León. Sin embargo el Albarín como blanco aromático singular puede interesar a sumilleres griegos sofisticados.</td>
+    </tr>
+
+    <tr data-score="3" data-region="europa" data-horeca="1">
+      <td class="num">25</td>
+      <td class="company-name">
+        <a href="#" target="_blank">POOT Agenturen</a>
+        <div class="sub">Países Bajos</div>
+      </td>
+      <td><div class="loc-country">🇳🇱 Países Bajos</div><div class="loc-city">S/D</div></td>
+      <td><span class="size-pill sz-pequeña">Pequeña</span></td>
+      <td><span class="badge-sd">No verificado</span><div class="spain-sd">Sin portfolio web. Target fuera del circuito clásico.</div></td>
+      <td class="target-cell">Manchuela, Utiel-Requena, Terra Alta</td>
+      <td>HORECA</td>
+      <td class="horeca-cell"><span class="horeca-badge hb-si">HORECA</span></td>
+      <td class="pitch-cell"><span class="wp-mini wp-ab">Albarín Blanco</span><span class="wp-mini wp-tin">PP Tinto</span><span class="wp-mini wp-sum">Sumiller</span></td>
+      <td class="stars"><span class="star-on">★★★</span><span class="star-off">★★</span></td>
+      <td class="comment">Target Manchuela y Terra Alta = perfil fuera del circuito clásico, exactamente el perfil de DO León. Países Bajos: HORECA excelente, mercado muy receptivo a vinos con historia de terroir. DO León + historia medieval = argumento poderoso.</td>
+    </tr>
+
+    <tr data-score="3" data-region="europa" data-horeca="1">
+      <td class="num">26</td>
+      <td class="company-name">
+        <a href="#" target="_blank">Wijnimport Nafzger</a>
+        <div class="sub">Países Bajos</div>
+      </td>
+      <td><div class="loc-country">🇳🇱 Países Bajos</div><div class="loc-city">S/D</div></td>
+      <td><span class="size-pill sz-pequeña">Pequeña</span></td>
+      <td><span class="badge-sd">No verificado</span><div class="spain-sd">Sin portfolio verificado.</div></td>
+      <td class="target-cell">Manchuela, Terra Alta</td>
+      <td>HORECA + retail</td>
+      <td class="horeca-cell"><span class="horeca-badge hb-si">HORECA</span></td>
+      <td class="pitch-cell"><span class="wp-mini wp-ab">Albarín Blanco</span><span class="wp-mini wp-fp">Fáfila Pétriz</span><span class="wp-mini wp-tin">PP Tinto</span></td>
+      <td class="stars"><span class="star-on">★★★</span><span class="star-off">★★</span></td>
+      <td class="comment">Manchuela + Terra Alta = DOs fuera del circuito → mismo perfil que DO León. Países Bajos: mercado muy maduro para vinos de terroir. Albarín Blanco (&lt;100 ha) sería rareza absoluta para el mercado holandés.</td>
+    </tr>
+
+    <tr data-score="3" data-region="europa" data-horeca="1">
+      <td class="num">27</td>
+      <td class="company-name">
+        <a href="#" target="_blank">Vitexim Kft</a>
+        <div class="sub">Hungría</div>
+      </td>
+      <td><div class="loc-country">🇭🇺 Hungría</div><div class="loc-city">Budapest</div></td>
+      <td><span class="size-pill sz-mediana">Mediana</span></td>
+      <td><span class="badge-sd">No verificado</span><div class="spain-sd">Sin portfolio verificado.</div></td>
+      <td class="target-cell">Manchuela + otros</td>
+      <td>HORECA + retail</td>
+      <td class="horeca-cell"><span class="horeca-badge hb-mix">Mixto</span></td>
+      <td class="pitch-cell"><span class="wp-mini wp-sum">Sumiller</span><span class="wp-mini wp-ret">La Retorcida</span><span class="wp-mini wp-fp">Fáfila Pétriz</span></td>
+      <td class="stars"><span class="star-on">★★★</span><span class="star-off">★★</span></td>
+      <td class="comment">Manchuela en target = apertura a DOs singulares. Budapest: mercado sofisticado, apreciación por terroir (Hungría es país productor con Tokaj, Eger). DO León + historia medieval del primer reino de España = storytelling potente para Hungría.</td>
+    </tr>
+
+    <tr data-score="4" data-region="europa" data-horeca="0">
+      <td class="num">28</td>
+      <td class="company-name">
+        <a href="#" target="_blank">Handpicked Wines</a>
+        <div class="sub">Suecia</div>
+      </td>
+      <td><div class="loc-country">🇸🇪 Suecia</div><div class="loc-city">S/D</div></td>
+      <td><span class="size-pill sz-mediana">Mediana</span></td>
+      <td class="spain-yes">
+        <span class="badge-yes">SÍ</span>
+        <div class="dos">Corpinnat/Alt Penedès (Alta Alella confirmada)</div>
+        <div class="bodegas">Alta Alella (Corpinnat) confirmada. Resto del portfolio detrás de login.</div>
+      </td>
+      <td class="target-cell">DOs singulares</td>
+      <td>HORECA + Systembolaget</td>
+      <td class="horeca-cell"><span class="horeca-badge hb-mix">Mixto</span></td>
+      <td class="pitch-cell"><span class="wp-mini wp-ab">Albarín Blanco</span><span class="wp-mini wp-fp">Fáfila Pétriz</span><span class="wp-mini wp-tin">PP Tinto</span></td>
+      <td class="stars"><span class="star-on">★★★★</span><span class="star-off">★</span></td>
+      <td class="comment">Corpinnat y Alta Alella = DOs singulares fuera del circuito. DO León = paso natural siguiente. Suecia: gran mercado vinícola, Systembolaget clave para volumen. Albarín Blanco con perfil aromático excepcional encajaría bien.</td>
+    </tr>
+
+    <tr data-score="5" data-region="europa" data-horeca="1">
+      <td class="num">29</td>
+      <td class="company-name">
+        <a href="#" target="_blank">Lancel AB</a>
+        <div class="sub">Suecia</div>
+      </td>
+      <td><div class="loc-country">🇸🇪 Suecia</div><div class="loc-city">S/D</div></td>
+      <td><span class="size-pill sz-mediana">Mediana</span></td>
+      <td class="spain-yes">
+        <span class="badge-yes">SÍ · Portfolio excepcional</span>
+        <div class="dos">Txakolina · Bierzo · Utiel-Requena · Costers del Segre · Manchuela · VP Toledo · Menorca (Torralbenc) · Terra Alta · Rías Baixas · Rioja · Ribera · Corpinnat · Rueda · Toro</div>
+        <div class="bodegas">Astobiza (Txakolina) · Casar de Burbia (Bierzo) · Chozas Carrascal (Utiel-Requena) · Clos Pons (Costers del Segre) · Finca Calzadilla (Manchuela) · Finca Élez (VP Toledo) · Torralbenc (Menorca) · De Muller (Terra Alta) · Pazo Toubés (Rías Baixas) · Eguren Ugarte (Rioja) · Valduero (Ribera) · Torelló (Corpinnat) · Cuatro Rayas (Rueda) · Montelareina (Toro)</div>
+      </td>
+      <td class="target-cell">DOs singulares avanzadas</td>
+      <td>HORECA + Systembolaget</td>
+      <td class="horeca-cell"><span class="horeca-badge hb-si">HORECA</span></td>
+      <td class="pitch-cell"><span class="wp-mini wp-ab">Albarín Blanco</span><span class="wp-mini wp-fp">Fáfila Pétriz</span><span class="wp-mini wp-sum">Sumiller</span><span class="wp-mini wp-ret">La Retorcida</span></td>
+      <td class="stars"><span class="star-on">★★★★★</span></td>
+      <td class="comment"><span class="warn-tag">⚠️ Solo contacto por app de feria</span> Portfolio brillante: Txakolina, Bierzo, Manchuela. DO León completamente ausente = hueco evidente. Prieto Picudo de viñas centenarias y Albarín Blanco son el complemento perfecto al noroeste que ya tienen (Bierzo, Txakolina). <strong>Contactar urgente por app ONVINUM.</strong></td>
+    </tr>
+
+    <tr data-score="1" data-region="europa" data-horeca="1">
+      <td class="num">30</td>
+      <td class="company-name">
+        <a href="#" target="_blank">Nordic Wine Beer &amp; Spirits</a>
+        <div class="sub">Noruega</div>
+      </td>
+      <td><div class="loc-country">🇳🇴 Noruega</div><div class="loc-city">S/D</div></td>
+      <td><span class="size-pill sz-mediana">Mediana</span></td>
+      <td><span class="badge-sd">No verificado</span><div class="spain-sd">Sin portfolio online verificado.</div></td>
+      <td class="target-cell">Navarra, Manchuela, Calatayud</td>
+      <td>HORECA + Vinmonopolet</td>
+      <td class="horeca-cell"><span class="horeca-badge hb-si">HORECA</span></td>
+      <td class="pitch-cell"><span class="wp-mini wp-ab">Albarín Blanco</span><span class="wp-mini wp-tin">PP Tinto</span><span class="wp-mini wp-ros">PP Rosado</span></td>
+      <td class="stars"><span class="star-on">★</span><span class="star-off">★★★★</span></td>
+      <td class="comment">Target Navarra y Manchuela = DOs fuera del circuito clásico. DO León es de ese mismo perfil. Noruega: alto poder adquisitivo, Vinmonopolet requiere proceso específico. Albarín como blanco diferencial puede funcionar muy bien.</td>
+    </tr>
+
+    <tr data-score="1" data-region="europa" data-horeca="1">
+      <td class="num">31</td>
+      <td class="company-name">
+        <a href="#" target="_blank">Gourmet Life JSC</a>
+        <div class="sub">Lituania</div>
+      </td>
+      <td><div class="loc-country">🇱🇹 Lituania</div><div class="loc-city">Vilnius</div></td>
+      <td><span class="size-pill sz-pequeña">Pequeña</span></td>
+      <td><span class="badge-sd">No verificado</span><div class="spain-sd">Sin portfolio online.</div></td>
+      <td class="target-cell">Manchuela + otros</td>
+      <td>HORECA + gourmet</td>
+      <td class="horeca-cell"><span class="horeca-badge hb-si">HORECA</span></td>
+      <td class="pitch-cell"><span class="wp-mini wp-tin">PP Tinto</span><span class="wp-mini wp-sum">Sumiller</span></td>
+      <td class="stars"><span class="star-on">★</span><span class="star-off">★★★★</span></td>
+      <td class="comment">Target Manchuela = DOs singulares. DO León encaja en ese mismo perfil. Lituania: mercado báltico en crecimiento, apertura a vinos con carácter y rareza. Viñas centenarias de León = argumento diferencial.</td>
+    </tr>
+
+    <tr data-score="3" data-region="europa" data-horeca="1">
+      <td class="num">32</td>
+      <td class="company-name">
+        <a href="#" target="_blank">UAB Mini Solutions / Wine Maker</a>
+        <div class="sub">Lituania</div>
+      </td>
+      <td><div class="loc-country">🇱🇹 Lituania</div><div class="loc-city">Kaunas / Vilnius</div></td>
+      <td><span class="size-pill sz-pequeña">Pequeña</span></td>
+      <td><span class="badge-sd">No verificado</span><div class="spain-sd">Sin portfolio online.</div></td>
+      <td class="target-cell">Txakolina + otros</td>
+      <td>HORECA</td>
+      <td class="horeca-cell"><span class="horeca-badge hb-si">HORECA</span></td>
+      <td class="pitch-cell"><span class="wp-mini wp-ab">Albarín Blanco</span><span class="wp-mini wp-tin">PP Tinto</span></td>
+      <td class="stars"><span class="star-on">★★★</span><span class="star-off">★★</span></td>
+      <td class="comment">Txakolina en target = interés por variedades singulares del norte de España. DO León + Albarín son el complemento natural geográfico. Lituania: mercado pequeño pero con HORECA activo en Vilnius y Kaunas.</td>
+    </tr>
+
+    <tr data-score="4" data-region="europa" data-horeca="0">
+      <td class="num">33</td>
+      <td class="company-name">
+        <a href="#" target="_blank">Winoland</a>
+        <div class="sub">Polonia</div>
+      </td>
+      <td><div class="loc-country">🇵🇱 Polonia</div><div class="loc-city">S/D</div></td>
+      <td><span class="size-pill sz-mediana">Mediana</span></td>
+      <td><span class="badge-sd">No verificado</span><div class="spain-sd">Sin portfolio online verificado.</div></td>
+      <td class="target-cell">Rioja, Manchuela, Calatayud</td>
+      <td>HORECA + retail</td>
+      <td class="horeca-cell"><span class="horeca-badge hb-mix">Mixto</span></td>
+      <td class="pitch-cell"><span class="wp-mini wp-ab">Albarín Blanco</span><span class="wp-mini wp-tin">PP Tinto</span><span class="wp-mini wp-sum">Sumiller</span><span class="wp-mini wp-ret">La Retorcida</span></td>
+      <td class="stars"><span class="star-on">★★★★</span><span class="star-off">★</span></td>
+      <td class="comment">Manchuela + Calatayud = perfil DOs singulares, exactamente el nicho de DO León. Polonia: +40M habitantes, mercado en explosión. DO León completamente desconocida allí = diferenciación enorme. Prieto Picudo con historia medieval del primer reino español = storytelling potente.</td>
+    </tr>
+
+    <tr data-score="2" data-region="europa" data-horeca="0">
+      <td class="num">34</td>
+      <td class="company-name">
+        <a href="#" target="_blank">Kuchnie Swiata</a>
+        <div class="sub">Polonia</div>
+      </td>
+      <td><div class="loc-country">🇵🇱 Polonia</div><div class="loc-city">Varsovia (nacional)</div></td>
+      <td><span class="size-pill sz-grande">Grande</span></td>
+      <td class="spain-yes">
+        <span class="badge-yes">SÍ (probable)</span>
+        <div class="dos">Retail gourmet "cocinas del mundo". Portfolio amplio</div>
+      </td>
+      <td class="target-cell">Clásicos España</td>
+      <td>Tiendas gourmet retail</td>
+      <td class="horeca-cell"><span class="horeca-badge hb-no">Retail</span></td>
+      <td class="pitch-cell"><span class="wp-mini wp-ab">Albarín Blanco</span><span class="wp-mini wp-ros">PP Rosado</span><span class="wp-mini wp-tin">PP Tinto</span></td>
+      <td class="stars"><span class="star-on">★★</span><span class="star-off">★★★</span></td>
+      <td class="comment">Cadena gourmet retail, target clásico España. Sin HORECA. Las viñas centenarias y la rareza del Albarín podrían encajar como producto premium de gourmet, pero el canal retail reduce el margen de storytelling que necesita DO León.</td>
+    </tr>
+
+    <tr data-score="4" data-region="europa" data-horeca="1">
+      <td class="num">35</td>
+      <td class="company-name">
+        <a href="#" target="_blank">Lifestyle Group / Akí London</a>
+        <div class="sub">UK</div>
+      </td>
+      <td><div class="loc-country">🇬🇧 Reino Unido</div><div class="loc-city">Londres</div></td>
+      <td><span class="size-pill sz-mediana">Mediana</span></td>
+      <td><span class="badge-sd">No verificado</span><div class="spain-sd">Sin portfolio online detallado.</div></td>
+      <td class="target-cell">Manchuela, Terra Alta</td>
+      <td>HORECA + retail</td>
+      <td class="horeca-cell"><span class="horeca-badge hb-si">HORECA</span></td>
+      <td class="pitch-cell"><span class="wp-mini wp-fp">Fáfila Pétriz</span><span class="wp-mini wp-sum">Sumiller</span><span class="wp-mini wp-ret">La Retorcida</span></td>
+      <td class="stars"><span class="star-on">★★★★</span><span class="star-off">★</span></td>
+      <td class="comment">Manchuela en target = DOs fuera del circuito. DO León es exactamente ese perfil. Londres: mercado premium con sumilleres muy receptivos a raridades. Albarín Blanco completamente desconocido en UK = exclusividad real. Investigar logística post-Brexit.</td>
+    </tr>
+
+    <tr data-score="4" data-region="europa" data-horeca="1">
+      <td class="num">36</td>
+      <td class="company-name">
+        <a href="#" target="_blank">Great Wines Direct</a>
+        <div class="sub">UK</div>
+      </td>
+      <td><div class="loc-country">🇬🇧 Reino Unido</div><div class="loc-city">S/D</div></td>
+      <td><span class="size-pill sz-mediana">Mediana</span></td>
+      <td><span class="badge-sd">No verificado</span><div class="spain-sd">Sin portfolio verificado web.</div></td>
+      <td class="target-cell">Txakolina, Valdeorras</td>
+      <td>HORECA + retail</td>
+      <td class="horeca-cell"><span class="horeca-badge hb-si">HORECA</span></td>
+      <td class="pitch-cell"><span class="wp-mini wp-ab">Albarín Blanco</span><span class="wp-mini wp-fp">Fáfila Pétriz</span><span class="wp-mini wp-sum">Sumiller</span></td>
+      <td class="stars"><span class="star-on">★★★★</span><span class="star-off">★</span></td>
+      <td class="comment">Txakolina + Valdeorras (Godello) = interés explícito por variedades autóctonas del noroeste España. DO León + Albarín + Prieto Picudo son el complemento geográfico natural. Perfil muy alineado. UK post-Brexit.</td>
+    </tr>
+
+    <tr data-score="1" data-region="europa" data-horeca="0">
+      <td class="num">37</td>
+      <td class="company-name">
+        <a href="#" target="_blank">Robins Nest Wines</a>
+        <div class="sub">UK · sin web</div>
+      </td>
+      <td><div class="loc-country">🇬🇧 Reino Unido</div><div class="loc-city">S/D</div></td>
+      <td><span class="size-pill sz-pequeña">Pequeña</span></td>
+      <td><span class="badge-sd">No verificado</span><div class="spain-sd">Sin web verificable.</div></td>
+      <td class="target-cell">Clásico España</td>
+      <td>S/D</td>
+      <td class="horeca-cell"><span class="horeca-badge hb-no">S/D</span></td>
+      <td class="pitch-cell"><span class="wp-mini wp-ab">Albarín Blanco</span><span class="wp-mini wp-tin">PP Tinto</span></td>
+      <td class="stars"><span class="star-on">★</span><span class="star-off">★★★★</span></td>
+      <td class="comment">Sin presencia digital verificable. Target clásico según PDF. DO León sería novedad en su cartera. Preguntar directamente en feria qué DOs llevan actualmente.</td>
+    </tr>
+
+    <tr data-score="4" data-region="europa" data-horeca="1">
+      <td class="num">38</td>
+      <td class="company-name">
+        <a href="#" target="_blank">Hidden Vines UK</a>
+        <div class="sub">Solo Instagram</div>
+      </td>
+      <td><div class="loc-country">🇬🇧 Reino Unido</div><div class="loc-city">S/D</div></td>
+      <td><span class="size-pill sz-pequeña">Pequeña</span></td>
+      <td><span class="badge-sd">No verificado</span><div class="spain-sd">Solo Instagram. Sin web formal.</div></td>
+      <td class="target-cell">Txakolina, Manchuela, Calatayud</td>
+      <td>HORECA</td>
+      <td class="horeca-cell"><span class="horeca-badge hb-si">HORECA</span></td>
+      <td class="pitch-cell"><span class="wp-mini wp-ab">Albarín Blanco</span><span class="wp-mini wp-tin">PP Tinto</span><span class="wp-mini wp-sum">Sumiller</span></td>
+      <td class="stars"><span class="star-on">★★★★</span><span class="star-off">★</span></td>
+      <td class="comment">Txakolina + Manchuela + Calatayud = perfil DOs singulares del norte. DO León encaja perfectamente. Muy pequeña (solo Instagram) = riesgo operativo. Pero el perfil de buyer es exactamente el que valora Albarín y Prieto Picudo centenario.</td>
+    </tr>
+
+    <tr data-score="2" data-region="europa" data-horeca="1">
+      <td class="num">39</td>
+      <td class="company-name">
+        <a href="#" target="_blank">Matthew Clark Bibendum</a>
+        <div class="sub">UK</div>
+      </td>
+      <td><div class="loc-country">🇬🇧 Reino Unido</div><div class="loc-city">Bristol / Londres</div></td>
+      <td><span class="size-pill sz-grande">Muy grande</span></td>
+      <td class="spain-yes">
+        <span class="badge-yes">SÍ · Portfolio mainstream</span>
+        <div class="dos">España completa (grandes marcas)</div>
+      </td>
+      <td class="target-cell">Grandes volúmenes on-trade</td>
+      <td>On-trade masivo UK</td>
+      <td class="horeca-cell"><span class="horeca-badge hb-si">HORECA</span></td>
+      <td class="pitch-cell"><span class="wp-mini wp-ret">La Retorcida</span><span class="wp-mini wp-sum">Sumiller</span></td>
+      <td class="stars"><span class="star-on">★★</span><span class="star-off">★★★</span></td>
+      <td class="comment">Gran distribuidora on-trade UK. Estructura comercial pensada para grandes volúmenes y marcas establecidas. DO León + Albarín artesanal no encaja en su modelo. A menos que lo posicionen como "rareza de carta" para restaurantes premium.</td>
+    </tr>
+
+    <tr data-score="3" data-region="europa" data-horeca="1">
+      <td class="num">40</td>
+      <td class="company-name">
+        <a href="#" target="_blank">WL Terroir Hunters</a>
+        <div class="sub">Rusia</div>
+      </td>
+      <td><div class="loc-country">🇷🇺 Rusia</div><div class="loc-city">Moscú</div></td>
+      <td><span class="size-pill sz-pequeña">Pequeña</span></td>
+      <td class="spain-yes">
+        <span class="badge-yes">SÍ</span>
+        <div class="dos">Rioja Alavesa, Montsant</div>
+        <div class="bodegas">Mendieta Osaba (Rioja Alavesa) · Acustic Celler (Montsant)</div>
+      </td>
+      <td class="target-cell">Manchuela, Txakolina, Calatayud</td>
+      <td>HORECA</td>
+      <td class="horeca-cell"><span class="horeca-badge hb-si">HORECA</span></td>
+      <td class="pitch-cell"><span class="wp-mini wp-ab">Albarín Blanco</span><span class="wp-mini wp-tin">PP Tinto</span><span class="wp-mini wp-sum">Sumiller</span></td>
+      <td class="stars"><span class="star-on">★★★</span><span class="star-off">★★</span></td>
+      <td class="comment"><span class="warn-tag">⚠️ Restricciones geopolíticas y bancarias</span> Manchuela + Txakolina target = DOs singulares del norte. Ya tienen Montsant y Rioja Alavesa = gusto contrastado por DOs fuera del circuito. DO León + Albarín Blanco serían novedad absoluta en Rusia. Riesgo geopolítico y bancario muy significativo post-2022.</td>
+    </tr>
+
+    <tr data-score="2" data-region="europa" data-horeca="0">
+      <td class="num">41</td>
+      <td class="company-name">
+        <a href="#" target="_blank">Moro Group</a>
+        <div class="sub">Rusia</div>
+      </td>
+      <td><div class="loc-country">🇷🇺 Rusia</div><div class="loc-city">S/D</div></td>
+      <td><span class="size-pill sz-mediana">Mediana</span></td>
+      <td><span class="badge-sd">No verificado</span><div class="spain-sd">Sin portfolio verificado.</div></td>
+      <td class="target-cell">Rioja, Ribera (clásico)</td>
+      <td>HORECA + retail</td>
+      <td class="horeca-cell"><span class="horeca-badge hb-mix">Mixto</span></td>
+      <td class="pitch-cell"><span class="wp-mini wp-tin">PP Tinto</span><span class="wp-mini wp-ros">PP Rosado</span></td>
+      <td class="stars"><span class="star-on">★★</span><span class="star-off">★★★</span></td>
+      <td class="comment"><span class="warn-tag">⚠️ Restricciones geopolíticas</span> Target Rioja/Ribera = perfil clásico, menos receptivo a DO León. Riesgo geopolítico y logístico muy elevado con Rusia. Baja prioridad hasta normalización de relaciones comerciales.</td>
+    </tr>
+
+    <tr data-score="2" data-region="europa" data-horeca="0">
+      <td class="num">42</td>
+      <td class="company-name">
+        <a href="#" target="_blank">NEXTY / Fawaz Holding</a>
+        <div class="sub">Líbano</div>
+      </td>
+      <td><div class="loc-country">🇱🇧 Líbano</div><div class="loc-city">Beirut</div></td>
+      <td><span class="size-pill sz-mediana">Mediana</span></td>
+      <td><span class="badge-sd">No verificado</span><div class="spain-sd">Sin portfolio verificado.</div></td>
+      <td class="target-cell">Clásico España</td>
+      <td>HORECA + retail</td>
+      <td class="horeca-cell"><span class="horeca-badge hb-mix">Mixto</span></td>
+      <td class="pitch-cell"><span class="wp-mini wp-tin">PP Tinto</span><span class="wp-mini wp-ros">PP Rosado</span></td>
+      <td class="stars"><span class="star-on">★★</span><span class="star-off">★★★</span></td>
+      <td class="comment"><span class="warn-tag">⚠️ Situación política inestable</span> Target clásico España. Situación económica y política del Líbano muy compleja. DO León desconocida allí. Alta prioridad solo cuando situación se estabilice.</td>
+    </tr>
+
+    <!-- ══ ASIA / OCEANÍA ══ -->
+    <tr class="region-header">
+      <td colspan="11">🌏  ASIA / OCEANÍA</td>
+    </tr>
+
+    <tr data-score="3" data-region="asia" data-horeca="1">
+      <td class="num">43</td>
+      <td class="company-name">
+        <a href="#" target="_blank">Luxe Cellars / The Wine Muses</a>
+        <div class="sub">Australia</div>
+      </td>
+      <td><div class="loc-country">🇦🇺 Australia</div><div class="loc-city">Sydney</div></td>
+      <td><span class="size-pill sz-pequeña">Pequeña</span></td>
+      <td><span class="badge-sd">No verificado</span><div class="spain-sd">Sin portfolio detallado verificado online.</div></td>
+      <td class="target-cell">Sierras de Málaga</td>
+      <td>HORECA especializado</td>
+      <td class="horeca-cell"><span class="horeca-badge hb-si">HORECA</span></td>
+      <td class="pitch-cell"><span class="wp-mini wp-fp">Fáfila Pétriz</span><span class="wp-mini wp-ab">Albarín Blanco</span><span class="wp-mini wp-sum">Sumiller</span></td>
+      <td class="stars"><span class="star-on">★★★</span><span class="star-off">★★</span></td>
+      <td class="comment"><span class="tip-tag">✓ Match directo</span> HORECA especializado Sydney. DO León completamente desconocida en Australia = exclusividad real. Albarín Blanco (&lt;100 ha mundiales) sería rareza absoluta para los sumilleres australianos. Australia: muy receptivo a vinos con terroir y viñas viejas.</td>
+    </tr>
+
+    <tr data-score="2" data-region="asia" data-horeca="0">
+      <td class="num">44</td>
+      <td class="company-name">
+        <a href="#" target="_blank">Favourite International</a>
+        <div class="sub">Sri Lanka</div>
+      </td>
+      <td><div class="loc-country">🇱🇰 Sri Lanka</div><div class="loc-city">Colombo</div></td>
+      <td><span class="size-pill sz-mediana">Mediana</span></td>
+      <td><span class="badge-sd">No verificado</span><div class="spain-sd">Sin portfolio verificado.</div></td>
+      <td class="target-cell">Clásico España</td>
+      <td>HORECA + retail</td>
+      <td class="horeca-cell"><span class="horeca-badge hb-mix">Mixto</span></td>
+      <td class="pitch-cell"><span class="wp-mini wp-ab">Albarín Blanco</span><span class="wp-mini wp-tin">PP Tinto</span></td>
+      <td class="stars"><span class="star-on">★★</span><span class="star-off">★★★</span></td>
+      <td class="comment">Target clásico. Sri Lanka: mercado local pequeño para vinos premium artesanales. DO León desconocida allí. El sector hotelero de lujo (turismo) podría ser entrada, pero mercado muy limitado.</td>
+    </tr>
+
+    <tr data-score="3" data-region="asia" data-horeca="1">
+      <td class="num">45</td>
+      <td class="company-name">
+        <a href="#" target="_blank">Xiamen Fond Wine</a>
+        <div class="sub">China</div>
+      </td>
+      <td><div class="loc-country">🇨🇳 China</div><div class="loc-city">Xiamen / Fujian</div></td>
+      <td><span class="size-pill sz-mediana">Mediana</span></td>
+      <td><span class="badge-sd">No verificado</span><div class="spain-sd">Sin portfolio verificado.</div></td>
+      <td class="target-cell">Sierras de Málaga</td>
+      <td>HORECA + retail</td>
+      <td class="horeca-cell"><span class="horeca-badge hb-mix">Mixto</span></td>
+      <td class="pitch-cell"><span class="wp-mini wp-fp">Fáfila Pétriz</span><span class="wp-mini wp-ret">La Retorcida</span><span class="wp-mini wp-sum">Sumiller</span></td>
+      <td class="stars"><span class="star-on">★★★</span><span class="star-off">★★</span></td>
+      <td class="comment"><span class="tip-tag">✓ Match directo</span> DO León completamente desconocida en China = diferenciación enorme. La historia de 1.000 años (Reino de León, 1032) tiene potencial de storytelling muy potente para el mercado chino, que valora la antigüedad. Fujian: clase media alta en crecimiento.</td>
+    </tr>
+
+    <tr data-score="3" data-region="asia" data-horeca="1">
+      <td class="num">46</td>
+      <td class="company-name">
+        <a href="#" target="_blank">Boozia Distribution</a>
+        <div class="sub">Tailandia</div>
+      </td>
+      <td><div class="loc-country">🇹🇭 Tailandia</div><div class="loc-city">Bangkok</div></td>
+      <td><span class="size-pill sz-mediana">Mediana</span></td>
+      <td><span class="badge-sd">No verificado</span><div class="spain-sd">Sin portfolio verificado.</div></td>
+      <td class="target-cell">Manchuela</td>
+      <td>HORECA</td>
+      <td class="horeca-cell"><span class="horeca-badge hb-si">HORECA</span></td>
+      <td class="pitch-cell"><span class="wp-mini wp-fp">Fáfila Pétriz</span><span class="wp-mini wp-sum">Sumiller</span><span class="wp-mini wp-ret">La Retorcida</span></td>
+      <td class="stars"><span class="star-on">★★★</span><span class="star-off">★★</span></td>
+      <td class="comment">Manchuela en target = apertura a DOs singulares. DO León encaja en ese perfil. Bangkok: HORECA muy fuerte en hoteles internacionales y restaurantes finos — la historia medieval de Pincerna es argumento de carta perfecto. Prieto Picudo = variedad completamente desconocida en Tailandia.</td>
+    </tr>
+
+    <tr data-score="1" data-region="asia" data-horeca="0">
+      <td class="num">47</td>
+      <td class="company-name">
+        <a href="#" target="_blank">Lincoln HK</a>
+        <div class="sub">Hong Kong · sin web</div>
+      </td>
+      <td><div class="loc-country">🇭🇰 Hong Kong</div><div class="loc-city">Hong Kong</div></td>
+      <td><span class="size-pill sz-sd">S/D</span></td>
+      <td><span class="badge-sd">No verificado</span><div class="spain-sd">Sin web verificable. Target clásico.</div></td>
+      <td class="target-cell">Clásico España</td>
+      <td>S/D</td>
+      <td class="horeca-cell"><span class="horeca-badge hb-no">S/D</span></td>
+      <td class="pitch-cell"><span class="wp-mini wp-ab">Albarín Blanco</span><span class="wp-mini wp-tin">PP Tinto</span></td>
+      <td class="stars"><span class="star-on">★</span><span class="star-off">★★★★</span></td>
+      <td class="comment">Sin presencia digital verificable. HK: mercado complejo post-2019 pero aún sofisticado para vinos de lujo. DO León completamente desconocida. Sin datos suficientes para evaluar.</td>
+    </tr>
+
+    <tr data-score="2" data-region="asia" data-horeca="0">
+      <td class="num">48</td>
+      <td class="company-name">
+        <a href="#" target="_blank">ELAN Distribution</a>
+        <div class="sub">India</div>
+      </td>
+      <td><div class="loc-country">🇮🇳 India</div><div class="loc-city">Mumbai / Delhi</div></td>
+      <td><span class="size-pill sz-grande">Grande</span></td>
+      <td><span class="badge-sd">No verificado</span><div class="spain-sd">Sin portfolio español verificado.</div></td>
+      <td class="target-cell">Rioja, Ribera (clásico)</td>
+      <td>HORECA + retail</td>
+      <td class="horeca-cell"><span class="horeca-badge hb-mix">Mixto</span></td>
+      <td class="pitch-cell"><span class="wp-mini wp-tin">PP Tinto</span><span class="wp-mini wp-ros">PP Rosado</span></td>
+      <td class="stars"><span class="star-on">★★</span><span class="star-off">★★★</span></td>
+      <td class="comment">Target clásico. India: aranceles vino importado muy elevados (~150%), normativa compleja estado por estado. DO León desconocida allí. Mercado a muy largo plazo. Viñas centenarias y historia medieval podrían resonar en sector hotelero lujo.</td>
+    </tr>
+
+    <tr data-score="4" data-region="asia" data-horeca="1">
+      <td class="num">49</td>
+      <td class="company-name">
+        <a href="#" target="_blank">Aux Nuages Japan</a>
+        <div class="sub">Japón</div>
+      </td>
+      <td><div class="loc-country">🇯🇵 Japón</div><div class="loc-city">Tokyo</div></td>
+      <td><span class="size-pill sz-pequeña">Pequeña</span></td>
+      <td class="spain-yes">
+        <span class="badge-yes">SÍ · Variedades autóctonas</span>
+        <div class="dos">Rías Baixas · Ribeira Sacra · Ribeiro · Utiel-Requena · Cava artesanal</div>
+        <div class="bodegas">Albamar (Rías Baixas) · Fusco (Ribeira Sacra – Mencía) · Sameiras (Ribeiro) · Dominio de la Vega (Utiel-Requena – Bobal) · Cava artesanal</div>
+      </td>
+      <td class="target-cell">Variedades autóctonas, elegancia, terroir</td>
+      <td>HORECA fine dining</td>
+      <td class="horeca-cell"><span class="horeca-badge hb-si">HORECA</span></td>
+      <td class="pitch-cell"><span class="wp-mini wp-ab">Albarín Blanco</span><span class="wp-mini wp-fp">Fáfila Pétriz</span><span class="wp-mini wp-ros">PP Rosado</span><span class="wp-mini wp-sum">Sumiller</span><span class="wp-mini wp-ret">La Retorcida</span></td>
+      <td class="stars"><span class="star-on">★★★★</span><span class="star-off">★</span></td>
+      <td class="comment">Misión explícita: variedades autóctonas, elegancia, terroir. Ya tienen Mencía (Ribeira Sacra) y variedades gallegas. DO León + Albarín Blanco (&lt;100 ha) + Prieto Picudo centenario = siguiente paso natural en su filosofía. Japón aprecia enormemente la rareza y la historia. Match perfecto absoluto.</td>
+    </tr>
+
+    <tr data-score="5" data-region="asia" data-horeca="1">
+      <td class="num">50</td>
+      <td class="company-name">
+        <a href="https://www.pieroth.jp" target="_blank">Pieroth Japan K.K.</a>
+        <div class="sub">pieroth.jp</div>
+      </td>
+      <td><div class="loc-country">🇯🇵 Japón</div><div class="loc-city">Tokyo + 45 sucursales</div></td>
+      <td><span class="size-pill sz-grande">Grande</span></td>
+      <td class="spain-yes">
+        <span class="badge-yes">SÍ · +1700 vinos / 17 países</span>
+        <div class="dos">España incluida (portfolio confirmado)</div>
+        <div class="bodegas">Portfolio amplio, DOs principales España + internacionales</div>
+      </td>
+      <td class="target-cell">Restaurantes, hoteles premium Japón</td>
+      <td>HORECA B2B + B2C domicilio</td>
+      <td class="horeca-cell"><span class="horeca-badge hb-si">HORECA</span></td>
+      <td class="pitch-cell"><span class="wp-mini wp-fp">Fáfila Pétriz</span><span class="wp-mini wp-sum">Sumiller</span><span class="wp-mini wp-ret">La Retorcida</span><span class="wp-mini wp-ros">PP Rosado</span></td>
+      <td class="stars"><span class="star-on">★★★★★</span><span class="star-off"></span></td>
+      <td class="comment">45 oficinas, red B2B restaurantes/hoteles toda Japón. DO León + historia del primer reino de España (1.000 años) = storytelling de altísimo valor para el HORECA japonés. Albarín Blanco como rareza absoluta en carta japonesa. Escalable gracias a su red.</td>
+    </tr>
+
+    <tr data-score="4" data-region="asia" data-horeca="1">
+      <td class="num">51</td>
+      <td class="company-name">
+        <a href="#" target="_blank">Macroscopic Taiwan</a>
+        <div class="sub">Taiwan</div>
+      </td>
+      <td><div class="loc-country">🇹🇼 Taiwan</div><div class="loc-city">Taipei</div></td>
+      <td><span class="size-pill sz-pequeña">Pequeña</span></td>
+      <td><span class="badge-sd">No verificado</span><div class="spain-sd">Sin web verificable.</div></td>
+      <td class="target-cell">Manchuela</td>
+      <td>HORECA</td>
+      <td class="horeca-cell"><span class="horeca-badge hb-si">HORECA</span></td>
+      <td class="pitch-cell"><span class="wp-mini wp-ab">Albarín Blanco</span><span class="wp-mini wp-fp">Fáfila Pétriz</span><span class="wp-mini wp-sum">Sumiller</span></td>
+      <td class="stars"><span class="star-on">★★★★</span><span class="star-off">★</span></td>
+      <td class="comment">Manchuela en target = DOs singulares en radar. DO León encaja en ese perfil. Taiwan: mercado gastronómico muy sofisticado, Taipei con escena HORECA refinada. Albarín Blanco completamente desconocido allí = exclusividad real.</td>
+    </tr>
+
+    <tr data-score="3" data-region="asia" data-horeca="1">
+      <td class="num">52</td>
+      <td class="company-name">
+        <a href="#" target="_blank">WS Trading</a>
+        <div class="sub">Corea del Sur</div>
+      </td>
+      <td><div class="loc-country">🇰🇷 Corea del Sur</div><div class="loc-city">Seúl</div></td>
+      <td><span class="size-pill sz-mediana">Mediana</span></td>
+      <td><span class="badge-sd">No verificado</span><div class="spain-sd">Sin portfolio verificado.</div></td>
+      <td class="target-cell">Sierras de Málaga</td>
+      <td>HORECA + retail</td>
+      <td class="horeca-cell"><span class="horeca-badge hb-si">HORECA</span></td>
+      <td class="pitch-cell"><span class="wp-mini wp-fp">Fáfila Pétriz</span><span class="wp-mini wp-ab">Albarín Blanco</span><span class="wp-mini wp-sum">Sumiller</span></td>
+      <td class="stars"><span class="star-on">★★★</span><span class="star-off">★★</span></td>
+      <td class="comment"><span class="tip-tag">✓ Match directo</span> DO León completamente desconocida en Corea del Sur = ventaja diferencial. Seúl: escena gastronómica muy activa, boom de interés en vinos españoles con identidad. Albarín Blanco aromático encajaría bien con el paladar coreano (afinidad por blancos perfumados).</td>
+    </tr>
+
+    <tr data-score="1" data-region="asia" data-horeca="0">
+      <td class="num">53</td>
+      <td class="company-name">
+        <a href="#" target="_blank">Hansong Food</a>
+        <div class="sub">Corea del Sur · sin web</div>
+      </td>
+      <td><div class="loc-country">🇰🇷 Corea del Sur</div><div class="loc-city">S/D</div></td>
+      <td><span class="size-pill sz-sd">S/D</span></td>
+      <td><span class="badge-sd">No verificado</span><div class="spain-sd">Sin web verificable. Target clásico.</div></td>
+      <td class="target-cell">Clásico España</td>
+      <td>S/D</td>
+      <td class="horeca-cell"><span class="horeca-badge hb-no">S/D</span></td>
+      <td class="pitch-cell"><span class="wp-mini wp-ab">Albarín Blanco</span><span class="wp-mini wp-tin">PP Tinto</span></td>
+      <td class="stars"><span class="star-on">★</span><span class="star-off">★★★★</span></td>
+      <td class="comment">Sin presencia digital verificable. Target clásico. DO León desconocida en Corea. Sin información suficiente para evaluar prioridad.</td>
+    </tr>
+
+    <tr data-score="2" data-region="asia" data-horeca="0">
+      <td class="num">54</td>
+      <td class="company-name">
+        <a href="#" target="_blank">Top Wine</a>
+        <div class="sub">Vietnam</div>
+      </td>
+      <td><div class="loc-country">🇻🇳 Vietnam</div><div class="loc-city">Ho Chi Minh / Hanói</div></td>
+      <td><span class="size-pill sz-mediana">Mediana</span></td>
+      <td><span class="badge-sd">No verificado</span><div class="spain-sd">Sin portfolio verificado.</div></td>
+      <td class="target-cell">Clásico España</td>
+      <td>HORECA + retail</td>
+      <td class="horeca-cell"><span class="horeca-badge hb-mix">Mixto</span></td>
+      <td class="pitch-cell"><span class="wp-mini wp-tin">PP Tinto</span><span class="wp-mini wp-ros">PP Rosado</span></td>
+      <td class="stars"><span class="star-on">★★</span><span class="star-off">★★★</span></td>
+      <td class="comment">Target clásico. Vietnam: mercado emergente con clase media en rápido crecimiento. DO León completamente desconocida — potencial a medio plazo pero base aún pequeña para vinos artesanales premium de nicho.</td>
+    </tr>
+
+    <tr data-score="4" data-region="asia" data-horeca="1">
+      <td class="num">55</td>
+      <td class="company-name">
+        <a href="#" target="_blank">Singapore Straits Wine</a>
+        <div class="sub">Singapur</div>
+      </td>
+      <td><div class="loc-country">🇸🇬 Singapur</div><div class="loc-city">Singapur + Malasia</div></td>
+      <td><span class="size-pill sz-mediana">Mediana</span></td>
+      <td class="spain-yes">
+        <span class="badge-yes">SÍ</span>
+        <div class="dos">La Mancha/VdlT, Rioja, Rueda</div>
+        <div class="bodegas">Mano a Mano (La Mancha) · Valencisco (Rioja) · Bodega Cerrón · Bodegas Naia (Rueda)</div>
+      </td>
+      <td class="target-cell">Sierras Málaga, Manchuela, Terra Alta</td>
+      <td>HORECA Michelin + hoteles lujo</td>
+      <td class="horeca-cell"><span class="horeca-badge hb-si">HORECA</span></td>
+      <td class="pitch-cell"><span class="wp-mini wp-fp">Fáfila Pétriz</span><span class="wp-mini wp-sum">Sumiller</span><span class="wp-mini wp-ret">La Retorcida</span></td>
+      <td class="stars"><span class="star-on">★★★★</span><span class="star-off">★</span></td>
+      <td class="comment"><span class="tip-tag">✓ Match directo</span> Canal exclusivo restaurantes Michelin y hoteles de lujo SGP+Malasia. DO León + Albarín Blanco (&lt;100 ha mundiales) + historia 1.000 años = posicionamiento premium ideal para carta Michelin. Singapur: ciudad-estado con poder adquisitivo altísimo y cultura del vino muy sofisticada. Match excelente.</td>
+    </tr>
+
+    </tbody>
+  </table>
+</div>
+
+<!-- LEGEND -->
+<div class="legend">
+  <span class="legend-title">Leyenda puntuación:</span>
+  <span class="legend-item"><span class="legend-swatch" style="background:#d0ebd0"></span>★★★★★ Match perfecto</span>
+  <span class="legend-item"><span class="legend-swatch" style="background:#e8f2e8"></span>★★★★ Muy buen match</span>
+  <span class="legend-item"><span class="legend-swatch" style="background:#f5f0e8"></span>★★★ Buen potencial</span>
+  <span class="legend-item"><span class="legend-swatch" style="background:#e0d0b0"></span>★★ Interés bajo</span>
+  <span class="legend-item"><span class="legend-swatch" style="background:#e8d5c0"></span>★ Descartar</span>
+</div>
+
+<script>
+  // Filter logic
+  const rows = document.querySelectorAll('tbody tr:not(.region-header)');
+  const filterBtns = document.querySelectorAll('.filter-btn');
+  const searchBox = document.getElementById('searchBox');
+
+  let currentFilter = 'all';
+  let currentSearch = '';
+
+  function applyFilters() {
+    let visible = 0;
+    rows.forEach(row => {
+      const score = row.dataset.score;
+      const region = row.dataset.region;
+      const horeca = row.dataset.horeca;
+      const text = row.textContent.toLowerCase();
+
+      let show = true;
+
+      if (currentFilter === '5') show = score === '5';
+      else if (currentFilter === '4') show = score === '4' || score === '5';
+      else if (currentFilter === '3') show = score === '3' || score === '4' || score === '5';
+      else if (currentFilter === '2') show = score === '2';
+      else if (currentFilter === '1') show = score === '1';
+      else if (currentFilter === 'region-americas') show = region === 'americas';
+      else if (currentFilter === 'region-europa') show = region === 'europa';
+      else if (currentFilter === 'region-asia') show = region === 'asia';
+      else if (currentFilter === 'horeca') show = horeca === '1';
+
+      if (show && currentSearch) {
+        show = text.includes(currentSearch.toLowerCase());
+      }
+
+      row.classList.toggle('hidden', !show);
+      if (show) visible++;
+    });
+
+    // Update counts
+    const cnt = {all:0, '5':0, '4':0, '3':0};
+    rows.forEach(r => {
+      const s = r.dataset.score;
+      if (!r.classList.contains('hidden')) {
+        cnt.all++;
+        if(s==='5') cnt['5']++;
+        if(s==='4'||s==='5') cnt['4']++;
+        if(s==='3'||s==='4'||s==='5') cnt['3']++;
+      }
+    });
+    document.getElementById('cnt-all').textContent = '(' + rows.length + ')';
+    document.getElementById('cnt-5').textContent = '(' + document.querySelectorAll('tr[data-score="5"]').length + ')';
+    document.getElementById('cnt-4').textContent = '(' + document.querySelectorAll('tr[data-score="4"]').length + ')';
+    document.getElementById('cnt-3').textContent = '(' + document.querySelectorAll('tr[data-score="3"]').length + ')';
+    document.getElementById('cnt-2').textContent = '(' + document.querySelectorAll('tr[data-score="2"]').length + ')';
+    document.getElementById('cnt-1').textContent = '(' + document.querySelectorAll('tr[data-score="1"]').length + ')';
+  }
+
+  filterBtns.forEach(btn => {
+    btn.addEventListener('click', () => {
+      filterBtns.forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+      currentFilter = btn.dataset.filter;
+      applyFilters();
+    });
+  });
+
+  searchBox.addEventListener('input', e => {
+    currentSearch = e.target.value;
+    applyFilters();
+  });
+
+  applyFilters();
+</script>
+</body>
+</html>
